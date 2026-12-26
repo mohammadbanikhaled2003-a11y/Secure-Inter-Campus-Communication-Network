@@ -1,0 +1,14 @@
+[PASS] T1 - All lab certs verified OK and rogue cert rejected
+[PASS] T2 - Known-answer vectors passed and tampering rejected
+[PASS] T3 - Valid staff01 certificate granted access (HTTP 200)
+[PASS] T4 - No-cert and revoked staff03 refused (HTTP 400/403)
+[PASS] T5 - Client rejected spoofed attacker rogue certificate
+[PASS] T6 - Legacy TLS 1.0/1.1 handshakes refused
+[CHECK] T7 - Review T7_wan_esp.log manually
+[PASS] T8 - Gateway remote identity strictly pinned in strongSwan config
+[PASS] T9 - Fail-closed confirmed (100% packet loss when IKE stopped)
+[PASS] T10 - Scan output saved to T10_nmap.log for review
+[PASS] T11 - Valid login OK and wrong password tested (see T11_kerberos.log)
+[PASS] T12b - Replay attack rejected by hardened service
+[MANUAL] T12a - Document weak-variant replay separately if weak mode script exists
+[CHECK] T13 - Review T13_git_scan.log

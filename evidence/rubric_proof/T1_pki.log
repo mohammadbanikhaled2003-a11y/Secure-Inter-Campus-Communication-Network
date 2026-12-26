@@ -1,0 +1,14 @@
+=== Valid Lab Certificates ===
+/work/pki/issued/portal/portal.crt: OK
+OK: /work/pki/issued/portal/portal.crt
+/work/pki/issued/gw-hq/gw-hq.crt: OK
+OK: /work/pki/issued/gw-hq/gw-hq.crt
+/work/pki/issued/gw-branch/gw-branch.crt: OK
+OK: /work/pki/issued/gw-branch/gw-branch.crt
+/work/pki/issued/staff01/staff01.crt: OK
+OK: /work/pki/issued/staff01/staff01.crt
+=== Rogue CA Certificate Test ===
+CN = rogue-ca.lab
+error 18 at 0 depth lookup: self-signed certificate
+error /tmp/rogue.crt: verification failed
+Rogue verification exit indicates rogue_rejected=1

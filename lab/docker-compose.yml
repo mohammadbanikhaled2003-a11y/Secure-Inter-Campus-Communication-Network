@@ -1,0 +1,119 @@
+services:
+  gw-hq:
+    build: ./docker
+    container_name: g${GROUP_ID}_gw-hq
+    hostname: gw-hq
+    cap_add: [NET_ADMIN, NET_RAW, SYS_MODULE]
+    volumes:
+      - ..:/work
+    entrypoint: ["/work/lab/docker/entrypoint.sh", "gw-hq"]
+    environment:
+      - GROUP_ID=${GROUP_ID}
+      - GROUP_NUM=${GROUP_NUM}
+    networks:
+      wan:
+        ipv4_address: 172.16.${GROUP_NUM}.10
+      hq_lan:
+        ipv4_address: 10.${GROUP_NUM}.1.1
+
+  gw-branch:
+    build: ./docker
+    container_name: g${GROUP_ID}_gw-branch
+    hostname: gw-branch
+    cap_add: [NET_ADMIN, NET_RAW, SYS_MODULE]
+    volumes:
+      - ..:/work
+    entrypoint: ["/work/lab/docker/entrypoint.sh", "gw-branch"]
+    environment:
+      - GROUP_ID=${GROUP_ID}
+      - GROUP_NUM=${GROUP_NUM}
+    networks:
+      wan:
+        ipv4_address: 172.16.${GROUP_NUM}.20
+      br_lan:
+        ipv4_address: 10.${GROUP_NUM}.2.1
+
+  web-hq:
+    build: ./docker
+    container_name: g${GROUP_ID}_web-hq
+    hostname: web-hq
+    cap_add: [NET_ADMIN, NET_RAW]
+    volumes:
+      - ..:/work
+    entrypoint: ["/work/lab/docker/entrypoint.sh", "web-hq"]
+    environment:
+      - GROUP_ID=${GROUP_ID}
+      - GROUP_NUM=${GROUP_NUM}
+    depends_on: [gw-hq]
+    networks:
+      hq_lan:
+        ipv4_address: 10.${GROUP_NUM}.1.10
+
+  kdc:
+    build: ./docker
+    container_name: g${GROUP_ID}_kdc
+    hostname: kdc
+    cap_add: [NET_ADMIN, NET_RAW]
+    volumes:
+      - ..:/work
+    entrypoint: ["/work/lab/docker/entrypoint.sh", "kdc"]
+    environment:
+      - GROUP_ID=${GROUP_ID}
+      - GROUP_NUM=${GROUP_NUM}
+    depends_on: [gw-hq]
+    networks:
+      hq_lan:
+        ipv4_address: 10.${GROUP_NUM}.1.20
+
+  client-br:
+    build: ./docker
+    container_name: g${GROUP_ID}_client-br
+    hostname: client-br
+    cap_add: [NET_ADMIN, NET_RAW]
+    volumes:
+      - ..:/work
+    entrypoint: ["/work/lab/docker/entrypoint.sh", "client-br"]
+    environment:
+      - GROUP_ID=${GROUP_ID}
+      - GROUP_NUM=${GROUP_NUM}
+    depends_on: [gw-branch]
+    networks:
+      br_lan:
+        ipv4_address: 10.${GROUP_NUM}.2.10
+
+  attacker:
+    build: ./docker
+    container_name: g${GROUP_ID}_attacker
+    hostname: attacker
+    cap_add: [NET_ADMIN, NET_RAW]
+    volumes:
+      - ..:/work
+    entrypoint: ["/work/lab/docker/entrypoint.sh", "attacker"]
+    environment:
+      - GROUP_ID=${GROUP_ID}
+      - GROUP_NUM=${GROUP_NUM}
+    networks:
+      wan:
+        ipv4_address: 172.16.${GROUP_NUM}.66
+
+networks:
+  wan:
+    driver: bridge
+    internal: false
+    ipam:
+      config:
+        - subnet: 172.16.${GROUP_NUM}.0/24
+  hq_lan:
+    driver: bridge
+    internal: false
+    ipam:
+      config:
+        - subnet: 10.${GROUP_NUM}.1.0/24
+          gateway: 10.${GROUP_NUM}.1.254
+  br_lan:
+    driver: bridge
+    internal: false
+    ipam:
+      config:
+        - subnet: 10.${GROUP_NUM}.2.0/24
+          gateway: 10.${GROUP_NUM}.2.254

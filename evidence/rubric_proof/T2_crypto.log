@@ -1,0 +1,9 @@
+test_rfc4231_hmac_sha256_case1 (__main__.TestSCPCrypto.test_rfc4231_hmac_sha256_case1) ... ok
+test_rfc8032_ed25519_test1 (__main__.TestSCPCrypto.test_rfc8032_ed25519_test1) ... ok
+test_tamper_aes_gcm (__main__.TestSCPCrypto.test_tamper_aes_gcm) ... ok
+test_tamper_ed25519 (__main__.TestSCPCrypto.test_tamper_ed25519) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.013s
+
+OK

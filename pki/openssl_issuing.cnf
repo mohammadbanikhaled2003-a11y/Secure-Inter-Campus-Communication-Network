@@ -1,0 +1,65 @@
+[ ca ]
+default_ca = CA_default
+
+[ CA_default ]
+dir               = /work/pki/issuing
+certs             = $dir/certs
+crl_dir           = $dir/crl
+new_certs_dir     = $dir/newcerts
+database          = $dir/index.txt
+serial            = $dir/serial
+RANDFILE          = $dir/private/.rand
+private_key       = $dir/private/issuing.key
+certificate       = $dir/certs/issuing.crt
+crlnumber         = $dir/crlnumber
+crl               = /work/pki/crl/issuing.crl
+default_md        = sha256
+default_days      = 365
+default_crl_days  = 30
+preserve          = no
+policy            = policy_loose
+rand_serial       = yes
+unique_subject    = no
+copy_extensions   = copy
+
+[ policy_loose ]
+countryName             = optional
+organizationName        = optional
+commonName              = supplied
+emailAddress            = optional
+
+[ req ]
+default_bits        = 4096
+distinguished_name  = req_dn
+string_mask         = utf8only
+default_md          = sha384
+prompt              = no
+
+[ req_dn ]
+C  = JO
+O  = Al al-Bayt University
+CN = AABU SCP Issuing CA g06
+
+[ prof_server ]
+basicConstraints       = critical, CA:FALSE
+keyUsage               = critical, digitalSignature
+extendedKeyUsage       = serverAuth
+subjectKeyIdentifier   = hash
+authorityKeyIdentifier = keyid,issuer
+crlDistributionPoints  = URI:http://pki.g06.scp.lab/crl/issuing.crl
+
+[ prof_gateway ]
+basicConstraints       = critical, CA:FALSE
+keyUsage               = critical, digitalSignature
+extendedKeyUsage       = serverAuth, clientAuth
+subjectKeyIdentifier   = hash
+authorityKeyIdentifier = keyid,issuer
+crlDistributionPoints  = URI:http://pki.g06.scp.lab/crl/issuing.crl
+
+[ prof_client ]
+basicConstraints       = critical, CA:FALSE
+keyUsage               = critical, digitalSignature
+extendedKeyUsage       = clientAuth
+subjectKeyIdentifier   = hash
+authorityKeyIdentifier = keyid,issuer
+crlDistributionPoints  = URI:http://pki.g06.scp.lab/crl/issuing.crl

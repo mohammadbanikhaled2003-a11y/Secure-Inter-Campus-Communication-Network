@@ -1,0 +1,20 @@
+=== swanctl --list-sas (gw-branch) ===
+campus-vpn: #1, ESTABLISHED, IKEv2, 4dc4c6e0a6f2a495_i* 15ec93d0f30f83e1_r
+  local  'gw-branch.g06.scp.lab' @ 172.16.6.20[4500]
+  remote 'gw-hq.g06.scp.lab' @ 172.16.6.10[4500]
+  AES_GCM_16-256/PRF_HMAC_SHA2_384/ECP_384
+  established 102s ago, rekeying in 3490s
+  branch-to-hq: #1, reqid 1, INSTALLED, TUNNEL, ESP:AES_GCM_16-256
+    installed 123s ago, rekeying in 1525s, expires in 1878s
+    in  c767511a,  13344 bytes,    62 packets,     0s ago
+    out ccc03891,  10256 bytes,    74 packets,     0s ago
+    local  10.6.2.0/24
+    remote 10.6.1.0/24
+
+=== Live WAN Capture on gw-hq (eth0) ===
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on eth0, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+0 packets captured
+0 packets received by filter
+0 packets dropped by kernel
+

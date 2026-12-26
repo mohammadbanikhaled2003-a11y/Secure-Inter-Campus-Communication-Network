@@ -1,0 +1,19 @@
+HTTP/1.1 200 OK
+Server: nginx/1.24.0 (Ubuntu)
+Date: Fri, 25 Dec 2026 11:59:00 GMT
+Content-Type: text/html
+Content-Length: 238
+Last-Modified: Wed, 23 Dec 2026 20:56:32 GMT
+Connection: keep-alive
+ETag: "6b2c3580-ee"
+X-Authenticated-Staff: CN=staff01,O=Al al-Bayt University,C=JO
+Accept-Ranges: bytes
+
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Staff Area - mTLS</title></head>
+<body>
+  <h1>Staff Area — Authenticated via Mutual TLS</h1>
+  <p>Access granted using a valid, unrevoked client certificate.</p>
+</body>
+</html>

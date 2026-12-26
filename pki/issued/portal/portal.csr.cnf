@@ -1,0 +1,10 @@
+[req]
+distinguished_name = dn
+req_extensions = ext
+prompt = no
+[dn]
+C = JO
+O = Al al-Bayt University
+CN = portal.g06.scp.lab
+[ext]
+subjectAltName = DNS:portal.g06.scp.lab,DNS:pki.g06.scp.lab

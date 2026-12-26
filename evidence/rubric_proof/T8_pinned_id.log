@@ -1,0 +1,11 @@
+campus-vpn: IKEv2, no reauthentication, rekeying every 3600s, dpd delay 30s
+  local:  172.16.6.10
+  remote: 172.16.6.20
+  local public key authentication:
+    id: gw-hq.g06.scp.lab
+    certs: C=JO, O=Al al-Bayt University, CN=gw-hq.g06.scp.lab
+  remote public key authentication:
+    id: gw-branch.g06.scp.lab
+  hq-to-branch: TUNNEL, rekeying every 1800s, dpd action is start
+    local:  10.6.1.0/24
+    remote: 10.6.2.0/24

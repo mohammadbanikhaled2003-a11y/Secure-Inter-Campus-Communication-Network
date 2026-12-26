@@ -1,0 +1,41 @@
+=== T4a: No Client Certificate ===
+HTTP/1.1 403 Forbidden
+Server: nginx/1.24.0 (Ubuntu)
+Date: Fri, 25 Dec 2026 11:59:01 GMT
+Content-Type: application/octet-stream
+Content-Length: 50
+Connection: keep-alive
+
+Access denied: valid client certificate required.
+
+=== T4b: Revoked Client Certificate (staff03) ===
+HTTP/1.1 400 Bad Request
+Server: nginx/1.24.0 (Ubuntu)
+Date: Fri, 25 Dec 2026 11:59:02 GMT
+Content-Type: text/html
+Content-Length: 224
+Connection: close
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+
+<html>
+<head><title>400 The SSL certificate error</title></head>
+<body>
+<center><h1>400 Bad Request</h1></center>
+<center>The SSL certificate error</center>
+<hr><center>nginx/1.24.0 (Ubuntu)</center>
+</body>
+</html>
+
+=== Nginx Portal Access Log Tail ===
+10.6.2.10 - CN=staff01,O=Al al-Bayt University,C=JO [25/Dec/2026:11:55:21 +0000] "GET /staff/ HTTP/1.1" 200 238 verify=SUCCESS
+10.6.2.10 - CN=staff03,O=Al al-Bayt University,C=JO [25/Dec/2026:11:55:22 +0000] "GET /staff/ HTTP/1.1" 400 224 verify=FAILED:certificate revoked
+10.6.2.10 - CN=staff01,O=Al al-Bayt University,C=JO [25/Dec/2026:11:56:42 +0000] "GET /staff/ HTTP/1.1" 200 238 verify=SUCCESS
+10.6.2.10 - - [25/Dec/2026:11:56:43 +0000] "GET /staff/ HTTP/1.1" 403 50 verify=NONE
+10.6.2.10 - CN=staff03,O=Al al-Bayt University,C=JO [25/Dec/2026:11:56:44 +0000] "GET /staff/ HTTP/1.1" 400 224 verify=FAILED:certificate revoked
+10.6.2.10 - - [25/Dec/2026:11:56:50 +0000] "\x15\x03\x03\x00\x02\x02F" 400 166 verify=-
+10.6.2.10 - - [25/Dec/2026:11:56:50 +0000] "\x15\x03\x03\x00\x02\x02F" 400 166 verify=-
+10.6.2.10 - CN=staff01,O=Al al-Bayt University,C=JO [25/Dec/2026:11:59:00 +0000] "GET /staff/ HTTP/1.1" 200 238 verify=SUCCESS
+10.6.2.10 - - [25/Dec/2026:11:59:01 +0000] "GET /staff/ HTTP/1.1" 403 50 verify=NONE
+10.6.2.10 - CN=staff03,O=Al al-Bayt University,C=JO [25/Dec/2026:11:59:02 +0000] "GET /staff/ HTTP/1.1" 400 224 verify=FAILED:certificate revoked

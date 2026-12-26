@@ -1,0 +1,10 @@
+[req]
+distinguished_name = dn
+req_extensions = ext
+prompt = no
+[dn]
+C = JO
+O = Al al-Bayt University
+CN = gw-branch.g06.scp.lab
+[ext]
+subjectAltName = DNS:gw-branch.g06.scp.lab,IP:172.16.6.20

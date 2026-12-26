@@ -1,0 +1,44 @@
+=== Gateway UDP 500/4500 (IKE) ===
+Starting Nmap 7.94SVN ( https://nmap.org ) at 2026-12-25 11:59 UTC
+Nmap scan report for gw-hq.g06.scp.lab (172.16.6.10)
+Host is up (0.00025s latency).
+
+PORT     STATE         SERVICE
+500/udp  open          isakmp
+4500/udp open|filtered nat-t-ike
+MAC Address: 26:8E:D4:97:33:E4 (Unknown)
+
+Nmap done: 1 IP address (1 host up) scanned in 1.74 seconds
+=== Gateway TCP Common Ports ===
+Starting Nmap 7.94SVN ( https://nmap.org ) at 2026-12-25 11:59 UTC
+Nmap scan report for gw-hq.g06.scp.lab (172.16.6.10)
+Host is up (0.000051s latency).
+
+PORT     STATE  SERVICE
+22/tcp   closed ssh
+80/tcp   closed http
+443/tcp  closed https
+8800/tcp closed sunwebadmin
+8801/tcp closed unknown
+MAC Address: 26:8E:D4:97:33:E4 (Unknown)
+
+Nmap done: 1 IP address (1 host up) scanned in 0.31 seconds
+=== HQ LAN Reachability (Should be filtered/unreachable) ===
+Starting Nmap 7.94SVN ( https://nmap.org ) at 2026-12-25 11:59 UTC
+Nmap scan report for portal.g06.scp.lab (10.6.1.10)
+Host is up.
+
+PORT     STATE    SERVICE
+80/tcp   filtered http
+443/tcp  filtered https
+8800/tcp filtered sunwebadmin
+
+Nmap scan report for kdc.g06.scp.lab (10.6.1.20)
+Host is up.
+
+PORT     STATE    SERVICE
+80/tcp   filtered http
+443/tcp  filtered https
+8800/tcp filtered sunwebadmin
+
+Nmap done: 2 IP addresses (2 hosts up) scanned in 3.17 seconds

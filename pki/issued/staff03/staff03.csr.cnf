@@ -1,0 +1,10 @@
+[req]
+distinguished_name = dn
+req_extensions = ext
+prompt = no
+[dn]
+C = JO
+O = Al al-Bayt University
+CN = staff03
+[ext]
+subjectAltName = email:staff03@g06.scp.lab
