@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>جامعة آل البيت — بوابة مركز الحاسوب والمعلومات</title>
+  <style>
+    :root {
+      --aabu-teal: #00B1C1;
+      --aabu-gold: #FFDF00;
+      --bg: #071117;
+      --card: #0d1d26;
+      --border: #1b3a47;
+      --text: #eef6f8;
+      --muted: #8fb0ba;
+    }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, "Segoe UI", Tahoma, sans-serif; background: radial-gradient(circle at top right, #0e2a36, var(--bg) 60%); color: var(--text); margin: 0; padding: 0; min-height: 100vh; }
+    header { background: rgba(7, 17, 23, 0.9); border-bottom: 2px solid var(--aabu-teal); padding: 16px 32px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .seal { width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--aabu-gold); background: rgba(0, 177, 193, 0.14); display: grid; place-items: center; font-weight: 800; color: var(--aabu-gold); font-size: 13px; letter-spacing: 0.5px; }
+    .brand h1 { margin: 0; font-size: 19px; color: #fff; }
+    .brand small { color: var(--aabu-teal); font-size: 12px; }
+    .pill { padding: 6px 14px; border-radius: 999px; font-size: 12px; border: 1px solid var(--aabu-teal); color: var(--aabu-teal); background: rgba(0, 177, 193, 0.1); font-family: monospace; }
+    main { max-width: 980px; margin: 36px auto; padding: 0 24px; }
+    .hero { background: var(--card); border: 1px solid var(--border); border-right: 4px solid var(--aabu-gold); border-radius: 14px; padding: 28px; }
+    .hero h2 { margin: 0 0 10px; color: var(--aabu-gold); font-size: 24px; }
+    .hero p { color: var(--muted); line-height: 1.7; margin: 0 0 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 18px; }
+    .stat { background: #09151c; border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+    .stat .k { font-size: 12px; color: var(--muted); }
+    .stat .v { margin-top: 6px; font-family: monospace; font-size: 15px; color: var(--aabu-teal); font-weight: 700; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    a.btn { padding: 11px 20px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 14px; transition: 0.15s; }
+    a.btn-primary { background: var(--aabu-teal); color: #041318; }
+    a.btn-primary:hover { filter: brightness(1.1); }
+    a.btn-outline { border: 1px solid var(--aabu-gold); color: var(--aabu-gold); }
+    footer { text-align: center; color: var(--muted); font-size: 12px; padding: 28px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="seal">AABU</div>
+      <div>
+        <h1>جامعة آل البيت — المفرق، الأردن</h1>
+        <small>مركز الحاسوب والمعلومات • البوابة المركزية (HQ Portal)</small>
+      </div>
+    </div>
+    <span class="pill">TLS 1.3 • IKEv2/ESP • mTLS</span>
+  </header>
+  <main>
+    <div class="hero">
+      <h2>البوابة الموحّدة لربط المباني والكليات عبر نفق مشفّر</h2>
+      <p>يتم تقديم هذه الخدمة من <strong>web-hq (10.6.1.10)</strong> خلف بوابة <strong>gw-hq</strong> ضمن مشروع الاتصالات الآمنة (Group 06). الوصول العام متاح بالتشفير الكامل، بينما بوابة الموظفين محمية بـ <strong>mTLS</strong> وقائمة الإلغاء <strong>all.crl</strong>.</p>
+      <div class="grid">
+        <div class="stat"><div class="k">اسم البوابة (SAN)</div><div class="v">portal.g06.scp.lab</div></div>
+        <div class="stat"><div class="k">النفق المشفّر</div><div class="v">campus-vpn (AES-GCM-256)</div></div>
+        <div class="stat"><div class="k">خادم الهوية المركزي</div><div class="v">kdc (10.6.1.20:8800)</div></div>
+        <div class="stat"><div class="k">حماية الموظفين</div><div class="v">/staff/ (mTLS + CRL)</div></div>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="/staff/">الدخول لبوابة الموظفين (/staff/)</a>
+        <a class="btn btn-outline" href="http://127.0.0.1:8080/">فتح بوابة الكلية الفرعية (8080)</a>
+      </div>
+    </div>
+  </main>
+  <footer>Al al-Bayt University • Secure Communications Project (Group 06)</footer>
+</body>
+</html>
